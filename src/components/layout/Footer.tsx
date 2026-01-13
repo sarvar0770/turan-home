@@ -74,8 +74,8 @@ export function Footer() {
             <ul className="space-y-3">
               <li className="flex items-center gap-2 text-sm text-primary-foreground/80">
                 <Phone className="h-4 w-4" />
-                <a href="tel:+77771234567" className="hover:text-primary-foreground">
-                  +7 (777) 123-45-67
+                <a href="tel:+77755738123" className="hover:text-primary-foreground">
+                  +7 (775) 573-81-23
                 </a>
               </li>
               <li className="flex items-center gap-2 text-sm text-primary-foreground/80">
