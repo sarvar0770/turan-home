@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ShoppingCart, Eye } from 'lucide-react';
+import { ShoppingCart, Eye, Package } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -49,7 +49,7 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <Link to={`/product/${node.handle}`}>
       <Card className="group overflow-hidden border-border hover:border-primary/30 transition-all duration-300 hover:turan-shadow">
-        <div className="relative aspect-square overflow-hidden bg-secondary/30">
+        <div className="relative aspect-square overflow-hidden bg-muted/30">
           {image ? (
             <img
               src={image.url}
@@ -57,8 +57,8 @@ export function ProductCard({ product }: ProductCardProps) {
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center bg-secondary">
-              <span className="text-4xl text-muted-foreground">📦</span>
+            <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-muted/50 to-muted">
+              <Package className="h-12 w-12 text-muted-foreground/40" />
             </div>
           )}
           
