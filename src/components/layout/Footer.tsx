@@ -102,7 +102,7 @@ export function Footer() {
           </p>
           <div className="flex items-center gap-4">
             <a 
-              href="https://wa.me/77771234567" 
+              href="https://wa.me/77755738123" 
               target="_blank" 
               rel="noopener noreferrer"
               className="text-sm text-primary-foreground/80 hover:text-primary-foreground flex items-center gap-1"
