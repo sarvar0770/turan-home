@@ -1,3 +1,4 @@
+import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -13,7 +14,7 @@ import { useCartStore } from "@/stores/cartStore";
 import { formatPrice } from "@/lib/shopify";
 import { toast } from "sonner";
 import { Separator } from "@/components/ui/separator";
-
+import { cn } from "@/lib/utils";
 export function CartDrawer() {
   const { 
     items, 
@@ -30,6 +31,20 @@ export function CartDrawer() {
   const totalItems = getTotalItems();
   const totalPrice = getTotalPrice();
   const currencyCode = items[0]?.price.currencyCode || 'KZT';
+  
+  // Bounce animation state
+  const [isBouncing, setIsBouncing] = useState(false);
+  const prevTotalItemsRef = useRef(totalItems);
+  
+  // Trigger bounce when items increase
+  useEffect(() => {
+    if (totalItems > prevTotalItemsRef.current) {
+      setIsBouncing(true);
+      const timer = setTimeout(() => setIsBouncing(false), 400);
+      return () => clearTimeout(timer);
+    }
+    prevTotalItemsRef.current = totalItems;
+  }, [totalItems]);
 
   const handleCheckout = async () => {
     try {
@@ -49,7 +64,14 @@ export function CartDrawer() {
   return (
     <Sheet open={isOpen} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="relative hover:bg-primary/10 transition-colors">
+        <Button 
+          variant="ghost" 
+          size="icon" 
+          className={cn(
+            "relative hover:bg-primary/10 transition-colors",
+            isBouncing && "animate-cart-bounce"
+          )}
+        >
           <ShoppingCart className="h-5 w-5" />
           {totalItems > 0 && (
             <Badge className="absolute -top-2 -right-2 h-5 min-w-5 rounded-full px-1.5 flex items-center justify-center text-xs bg-accent text-accent-foreground font-bold animate-in zoom-in-50 duration-200">
